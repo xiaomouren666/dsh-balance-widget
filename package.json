@@ -1,0 +1,54 @@
+{
+  "name": "@local/dsh-balance-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shows the signed-in DeepSeek account balance and today's spend above the sidebar account row.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/xiaomouren666/dsh-balance-widget#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaomouren666/dsh-balance-widget.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiaomouren666/dsh-balance-widget/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh-plugin",
+    "balance",
+    "usage"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "icon.svg",
+    "docs/*.png"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-balance-widget
+      name: '@local/dsh-balance-widget'
