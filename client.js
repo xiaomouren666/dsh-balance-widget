@@ -19,6 +19,13 @@ window.__ModuleLoader__.load({
       refresh: '刷新余额',
       refreshing: '正在刷新余额…',
       refreshFailed: '刷新失败，点击重试',
+      topUp: '充值',
+      topUpHint: '前往 DeepSeek 开放平台充值',
+      topUpTitle: '充值',
+      topUpBack: '返回 DeepSeek Harness',
+      topUpLoading: '正在打开充值页面…',
+      topUpUnavailable: '充值页面暂时无法打开',
+      retry: '重试',
       staleNotice: '更新失败 · 数据截至 {time}',
       refreshedAnnouncement: '余额与今日用量已更新（{time}）',
       balanceRefreshedAnnouncement: '余额已更新（{time}）；今日用量暂不可用',
@@ -45,6 +52,13 @@ window.__ModuleLoader__.load({
       refresh: 'Refresh balance',
       refreshing: 'Refreshing balance…',
       refreshFailed: 'Refresh failed. Click to retry',
+      topUp: 'Top up',
+      topUpHint: 'Open DeepSeek Platform to top up',
+      topUpTitle: 'Top up',
+      topUpBack: 'Back to DeepSeek Harness',
+      topUpLoading: 'Opening top-up page…',
+      topUpUnavailable: 'Unable to open the top-up page',
+      retry: 'Retry',
       staleNotice: 'Update failed · Data as of {time}',
       refreshedAnnouncement: 'Balance and today’s usage updated ({time})',
       balanceRefreshedAnnouncement: 'Balance updated ({time}); today’s usage is unavailable',
@@ -63,6 +77,9 @@ window.__ModuleLoader__.load({
       '.dsh-bw-root{flex:1 1 auto;min-width:0;box-sizing:border-box;margin:0 10px 8px;font-family:inherit;text-align:left;}',
       '.dsh-bw-card{position:relative;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;padding:11px 12px 10px;border:1px solid var(--dsw-alias-border-l1);border:1px solid color-mix(in srgb,var(--dsw-alias-border-l2) 72%,transparent);border-radius:14px;background:var(--dsw-alias-bg-layer-2);background:linear-gradient(155deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,var(--dsw-alias-bg-layer-2)) 0%,var(--dsw-alias-bg-layer-2) 58%);box-shadow:0 1px 2px color-mix(in srgb,var(--dsw-alias-label-primary) 9%,transparent);color:var(--dsw-alias-label-primary);}',
       '.dsh-bw-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;}',
+      '.dsh-bw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;}',
+      '.dsh-bw-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;}',
+      '.dsh-bw-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;}',
       '.dsh-bw-heading{display:inline-flex;align-items:center;gap:6px;min-width:0;}',
       '.dsh-bw-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-brand-primary);}',
       '.dsh-bw-mark[data-error="true"]{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 13%,transparent);color:var(--dsw-alias-state-error-primary);}',
@@ -74,6 +91,10 @@ window.__ModuleLoader__.load({
       '.dsh-bw-refresh[data-tone="warn"]{color:var(--dsw-alias-state-warn-primary);}',
       '.dsh-bw-refresh[data-tone="error"]{color:var(--dsw-alias-state-error-primary);}',
       '.dsh-bw-refresh svg{display:block;}',
+      '.dsh-bw-topup{display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;height:28px;padding:0 7px;border:1px solid var(--dsw-alias-border-l2);border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 28%,var(--dsw-alias-border-l2));border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,transparent);color:var(--dsw-alias-brand-primary);font-size:11px;line-height:16px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease;}',
+      '.dsh-bw-topup:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 15%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 45%,var(--dsw-alias-border-l2));}',
+      '.dsh-bw-topup:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px;}',
+      '.dsh-bw-topup svg{display:block;flex:none;}',
       '.dsh-bw-spin{animation:dsh-bw-spin .8s linear infinite;transform-origin:50% 50%;}',
       '.dsh-bw-amount{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary);overflow-wrap:anywhere;}',
       '.dsh-bw-usage{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary);}',
@@ -98,7 +119,8 @@ window.__ModuleLoader__.load({
       '.dsh-bw-sk{display:block;flex:none;border-radius:6px;background:color-mix(in srgb,var(--dsw-alias-label-primary) 11%,transparent);animation:dsh-bw-pulse 1.4s ease-in-out infinite;}',
       '.dsh-bw-sk-mark{width:22px;height:22px;border-radius:7px;}',
       '.dsh-bw-sk-label{width:64px;height:10px;margin-right:auto;}',
-      '.dsh-bw-sk-val{width:24px;height:10px;}',
+      '.dsh-bw-sk-val{width:28px;height:28px;border-radius:8px;}',
+      '.dsh-bw-sk-topup{width:46px;height:28px;border-radius:8px;}',
       '.dsh-bw-sk-amount{width:112px;height:24px;}',
       '.dsh-bw-sk-small{width:86px;height:10px;}',
       '.dsh-bw-sk-percent{width:46px;height:10px;}',
@@ -116,9 +138,22 @@ window.__ModuleLoader__.load({
       '.dsh-bw-rail-glyph{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--dsw-alias-bg-layer-2) 84%,transparent);}',
       '.dsh-bw-pulse{animation:dsh-bw-pulse 1.4s ease-in-out infinite;}',
       '.dsh-bw-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}',
+      '.dsh-bw-topup-overlay{position:fixed;inset:0;z-index:1001;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-family:inherit;}',
+      '[data-windows-titlebar] .dsh-bw-topup-overlay{padding-top:var(--dsh-windows-titlebar-height);}',
+      '.dsh-bw-topup-header{display:flex;align-items:center;box-sizing:border-box;height:48px;flex:none;padding:6px 16px;border-bottom:0.5px solid var(--dsw-alias-border-l1);}',
+      '.dsh-bw-topup-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;line-height:22px;white-space:nowrap;cursor:pointer;}',
+      '.dsh-bw-topup-back:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 8%,transparent);color:var(--dsw-alias-label-primary);}',
+      '.dsh-bw-topup-back:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px;}',
+      '.dsh-bw-topup-viewport{position:relative;flex:1;min-height:0;background:var(--dsw-alias-bg-base);}',
+      '.dsh-bw-topup-status{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:20px;}',
+      '.dsh-bw-topup-error{font-size:13px;line-height:20px;color:var(--dsw-alias-label-secondary);}',
+      '.dsh-bw-topup-retry{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:58px;padding:0 14px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:20px;cursor:pointer;}',
+      '.dsh-bw-topup-retry:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 8%,transparent);}',
+      '.dsh-bw-topup-retry:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px;}',
+      '.dsh-bw-spinner{width:24px;height:24px;box-sizing:border-box;border:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 20%,transparent);border-top-color:var(--dsw-alias-brand-primary);border-radius:50%;animation:dsh-bw-spin .9s linear infinite;}',
       '@keyframes dsh-bw-spin{to{transform:rotate(360deg);}}',
       '@keyframes dsh-bw-pulse{0%,100%{opacity:.55;}50%{opacity:1;}}',
-      '@media (prefers-reduced-motion:reduce){.dsh-bw-fill{transition:none;}.dsh-bw-spin,.dsh-bw-pulse,.dsh-bw-sk{animation:none;}}',
+      '@media (prefers-reduced-motion:reduce){.dsh-bw-fill{transition:none;}.dsh-bw-spin,.dsh-bw-pulse,.dsh-bw-sk,.dsh-bw-spinner{animation:none;}}',
     ].join('\n')
 
     function WalletGlyph(props) {
@@ -154,6 +189,22 @@ window.__ModuleLoader__.load({
       h('circle', { cx: 8, cy: 8, r: 6.25, stroke: 'currentColor', strokeWidth: 1.4 }),
       h('path', { d: 'M8 4.7v3.8', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' }),
       h('circle', { cx: 8, cy: 11.15, r: 0.8, fill: 'currentColor' }))
+    }
+
+    function ExternalIcon(props) {
+      const size = props && props.size ? props.size : 11
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 12 12', fill: 'none', 'aria-hidden': 'true', focusable: 'false',
+      },
+      h('path', { d: 'M3.2 8.8 8.7 3.3M4.2 3.3h4.5v4.5', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round', strokeLinejoin: 'round' }))
+    }
+
+    function BackIcon(props) {
+      const size = props && props.size ? props.size : 14
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true', focusable: 'false',
+      },
+      h('path', { d: 'M10 3.5 5.5 8l4.5 4.5', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }))
     }
 
     function safeLocale(locale) {
@@ -203,35 +254,67 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function renderErrorCard(t, refreshing, onRefresh, refreshingLabel, errorLabel) {
+    function sanitizeTopUpUrl(value) {
+      if (typeof value !== 'string' || value.length === 0 || value.length > 2048) return null
+      try {
+        const url = new URL(value)
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') return null
+        return url.href
+      } catch (urlError) {
+        return null
+      }
+    }
+
+    function renderTopUpButton(topUpUrl, t, canEmbedTopUp, onClick) {
+      if (topUpUrl === null) return null
+      return h('a', {
+        className: 'dsh-bw-topup',
+        href: topUpUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        title: t('topUpHint'),
+        'aria-haspopup': canEmbedTopUp ? 'dialog' : undefined,
+        onClick,
+      },
+      h('span', null, t('topUp')),
+      h(ExternalIcon, { size: 11 }))
+    }
+
+    function renderErrorCard(t, refreshing, onRefresh, refreshingLabel, errorLabel, topUpAction) {
+      const refreshButton = h('button', {
+        type: 'button',
+        className: 'dsh-bw-refresh',
+        'data-tone': 'error',
+        'aria-disabled': refreshing ? 'true' : undefined,
+        'aria-busy': refreshing ? 'true' : undefined,
+        'aria-label': refreshing ? refreshingLabel : errorLabel,
+        title: refreshing ? refreshingLabel : errorLabel,
+        onClick: onRefresh,
+      }, h(RefreshIcon, { spinning: refreshing }))
       return h('div', { className: 'dsh-bw-root' },
         h('section', { className: 'dsh-bw-card', role: 'status', 'aria-live': 'polite' },
-          h('div', { className: 'dsh-bw-header' },
-            h('span', { className: 'dsh-bw-heading' },
-              h('span', { className: 'dsh-bw-mark', 'data-error': 'true' }, h(WarningIcon, { size: 13 })),
-              h('span', { className: 'dsh-bw-label' }, t('balanceUnavailable'))),
-            h('button', {
-              type: 'button',
-              className: 'dsh-bw-refresh',
-              'data-tone': 'error',
-              'aria-disabled': refreshing ? 'true' : undefined,
-              'aria-busy': refreshing ? 'true' : undefined,
-              'aria-label': refreshing ? refreshingLabel : errorLabel,
-              title: refreshing ? refreshingLabel : errorLabel,
-              onClick: onRefresh,
-            }, h(RefreshIcon, { spinning: refreshing }))),
-          h('div', { className: 'dsh-bw-error-hint' }, t('balanceUnavailableHint'))))
+          h('div', { className: 'dsh-bw-top' },
+            h('div', { className: 'dsh-bw-main' },
+              h('div', { className: 'dsh-bw-heading' },
+                h('span', { className: 'dsh-bw-mark', 'data-error': 'true' }, h(WarningIcon, { size: 13 })),
+                h('span', { className: 'dsh-bw-label' }, t('balanceUnavailable'))),
+              h('div', { className: 'dsh-bw-error-hint' }, t('balanceUnavailableHint'))),
+            h('div', { className: 'dsh-bw-actions' }, refreshButton, topUpAction))))
     }
 
     function renderSkeleton(t) {
       return h('div', { className: 'dsh-bw-root' },
         h('div', { className: 'dsh-bw-card dsh-bw-skeleton', role: 'status', 'aria-busy': 'true', 'aria-label': t('loading') },
           h('span', { className: 'dsh-bw-sr' }, t('loading')),
-          h('div', { className: 'dsh-bw-sk-row' },
-            h('span', { className: 'dsh-bw-sk dsh-bw-sk-mark' }),
-            h('span', { className: 'dsh-bw-sk dsh-bw-sk-label' }),
-            h('span', { className: 'dsh-bw-sk dsh-bw-sk-val' })),
-          h('span', { className: 'dsh-bw-sk dsh-bw-sk-amount' }),
+          h('div', { className: 'dsh-bw-top' },
+            h('div', { className: 'dsh-bw-main' },
+              h('div', { className: 'dsh-bw-heading' },
+                h('span', { className: 'dsh-bw-sk dsh-bw-sk-mark' }),
+                h('span', { className: 'dsh-bw-sk dsh-bw-sk-label' })),
+              h('span', { className: 'dsh-bw-sk dsh-bw-sk-amount' })),
+            h('div', { className: 'dsh-bw-actions' },
+              h('span', { className: 'dsh-bw-sk dsh-bw-sk-val' }),
+              h('span', { className: 'dsh-bw-sk dsh-bw-sk-topup' }))),
           h('div', { className: 'dsh-bw-sk-row' },
             h('span', { className: 'dsh-bw-sk dsh-bw-sk-small' }),
             h('span', { className: 'dsh-bw-sk dsh-bw-sk-percent' })),
@@ -283,9 +366,143 @@ window.__ModuleLoader__.load({
         h('span', { className: 'dsh-bw-rail-glyph' }, h(WalletGlyph, { size: 15 }))))
     }
 
+    function TopUpOverlay(props) {
+      const { Portal, t, onClose } = props
+      const [attempt, setAttempt] = useState(0)
+      const [status, setStatus] = useState('loading')
+      const layerRef = useRef(null)
+      const viewportRef = useRef(null)
+      const backRef = useRef(null)
+      const previousFocusRef = useRef(null)
+
+      useEffect(() => {
+        previousFocusRef.current = document.activeElement
+        const backButton = backRef.current
+        if (backButton !== null && typeof backButton.focus === 'function') backButton.focus()
+        return () => {
+          const previous = previousFocusRef.current
+          if (previous !== null && previous !== undefined && previous.isConnected && typeof previous.focus === 'function') {
+            try {
+              previous.focus()
+            } catch (focusError) {
+              // The trigger may have unmounted while the page was open.
+            }
+          }
+        }
+      }, [])
+
+      useEffect(() => {
+        const handleKeyDown = (event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            onClose()
+          }
+        }
+        document.addEventListener('keydown', handleKeyDown)
+        return () => document.removeEventListener('keydown', handleKeyDown)
+      }, [onClose])
+
+      useEffect(() => {
+        const bridge = typeof globalThis !== 'undefined' ? globalThis.dshPlatform : undefined
+        const viewport = viewportRef.current
+        if (viewport === null || viewport === undefined || !bridge || typeof bridge.open !== 'function') {
+          setStatus('failed')
+          return undefined
+        }
+        let closed = false
+        const bounds = () => {
+          const rect = viewport.getBoundingClientRect()
+          return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
+        }
+        setStatus('loading')
+        try {
+          Promise.resolve(bridge.open('top-up', bounds())).then(
+            () => { if (!closed) setStatus('loaded') },
+            () => { if (!closed) setStatus('failed') },
+          )
+        } catch (openError) {
+          setStatus('failed')
+        }
+        let observer = null
+        if (typeof ResizeObserver === 'function') {
+          observer = new ResizeObserver(() => {
+            if (closed) return
+            try {
+              Promise.resolve(bridge.setBounds(bounds())).catch(() => {})
+            } catch (boundsError) {
+              // The bridge is closing; its cleanup owns the final state.
+            }
+          })
+          observer.observe(viewport)
+        }
+        return () => {
+          closed = true
+          if (observer !== null) observer.disconnect()
+          try {
+            Promise.resolve(bridge.close()).catch(() => {})
+          } catch (closeError) {
+            // Window teardown may remove the native receiver first.
+          }
+        }
+      }, [attempt])
+
+      const handleLayerKeyDown = (event) => {
+        if (event.key !== 'Tab' || layerRef.current === null) return
+        const focusable = Array.from(layerRef.current.querySelectorAll('button:not([disabled]), a[href]'))
+        if (focusable.length === 0) {
+          event.preventDefault()
+          return
+        }
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey) {
+          if (document.activeElement === first || !layerRef.current.contains(document.activeElement)) {
+            event.preventDefault()
+            last.focus()
+          }
+        } else if (document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
+
+      const content = h('div', {
+        className: 'dsh-bw-topup-overlay',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': t('topUpTitle'),
+        'data-shortcut-modal': 'platform',
+        ref: layerRef,
+        onKeyDown: handleLayerKeyDown,
+      },
+      h('header', { className: 'dsh-bw-topup-header' },
+        h('button', { ref: backRef, type: 'button', className: 'dsh-bw-topup-back', onClick: onClose },
+          h(BackIcon, { size: 14 }),
+          h('span', null, t('topUpBack')))),
+      h('div', { className: 'dsh-bw-topup-viewport', ref: viewportRef },
+        status !== 'loaded'
+          ? h('div', {
+            className: 'dsh-bw-topup-status',
+            role: 'status',
+            'aria-label': status === 'loading' ? t('topUpLoading') : undefined,
+          },
+          status === 'failed'
+            ? h(React.Fragment, null,
+              h('span', { className: 'dsh-bw-topup-error' }, t('topUpUnavailable')),
+              h('button', { type: 'button', className: 'dsh-bw-topup-retry', onClick: () => setAttempt((value) => value + 1) }, t('retry')))
+            : h(React.Fragment, null,
+              h('span', { className: 'dsh-bw-spinner', 'aria-hidden': 'true' }),
+              h('span', null, t('topUpLoading'))))
+          : null))
+      return Portal ? h(Portal, null, content) : content
+    }
+
     function BalanceWidget(props) {
-      const { wide, t, subscribeAccountChange, buildRequestUrl, getActiveLocale } = props
+      const { wide, t, subscribeAccountChange, buildRequestUrl, getActiveLocale, useDocumentPortal } = props
+      const Portal = typeof useDocumentPortal === 'function' ? useDocumentPortal() : null
       const [data, setData] = useState(null)
+      const [topUpUrl, setTopUpUrl] = useState(null)
+      const [topUpOpen, setTopUpOpen] = useState(false)
       const [loading, setLoading] = useState(true)
       const [refreshing, setRefreshing] = useState(false)
       const [error, setError] = useState(false)
@@ -321,8 +538,10 @@ window.__ModuleLoader__.load({
             throw new Error('Invalid response')
           }
           if (abortRef.current !== controller || !mountedRef.current) return
+          const incomingTopUpUrl = payload ? sanitizeTopUpUrl(payload.topUpUrl) : null
           if (payload && payload.ok === true && payload.signedIn === false) {
             setData(null)
+            setTopUpUrl(null)
             setSignedOut(true)
             setError(false)
             setManualAnnounce(null)
@@ -330,6 +549,7 @@ window.__ModuleLoader__.load({
             setRefreshing(false)
             return
           }
+          if (incomingTopUpUrl !== null) setTopUpUrl(incomingTopUpUrl)
           if (!payload || payload.ok !== true || typeof payload.currency !== 'string' || typeof payload.balance !== 'number' || !Number.isFinite(payload.balance)) {
             throw new Error(payload && typeof payload.error === 'string' ? payload.error : 'Unavailable')
           }
@@ -384,11 +604,31 @@ window.__ModuleLoader__.load({
         }
       }, [load, subscribeAccountChange])
 
+      const closeTopUp = useCallback(() => {
+        setTopUpOpen(false)
+        if (document.visibilityState !== 'hidden') void load(false)
+      }, [load])
+
+      useEffect(() => {
+        if (!wide || signedOut) setTopUpOpen(false)
+      }, [wide, signedOut])
+
       if (signedOut) return null
 
       const locale = typeof getActiveLocale === 'function' ? getActiveLocale() : 'en'
       const loadingFirst = loading && data === null
       const onRefresh = () => { void load(true) }
+      const platformBridge = typeof globalThis !== 'undefined' ? globalThis.dshPlatform : undefined
+      const canEmbedTopUp = Portal !== null && platformBridge !== undefined && platformBridge !== null && typeof platformBridge.open === 'function'
+      const handleTopUpClick = (event) => {
+        if (!canEmbedTopUp || topUpUrl === null) return
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        setTopUpOpen(true)
+      }
+      const topUpOverlay = topUpOpen && Portal !== null && topUpUrl !== null
+        ? h(TopUpOverlay, { Portal, t, onClose: closeTopUp })
+        : null
       const usageReady = data !== null
         && data.usageStatus === 'ready'
         && typeof data.todaySpend === 'number' && Number.isFinite(data.todaySpend)
@@ -426,12 +666,14 @@ window.__ModuleLoader__.load({
       const refreshLabel = refreshing ? t('refreshing') : error ? t('refreshFailed') : t('refresh')
 
       if (loadingFirst) {
-        return h(React.Fragment, null, h('style', null, CSS), renderSkeleton(t))
+        return h(React.Fragment, null, h('style', null, CSS), renderSkeleton(t), topUpOverlay)
       }
+
+      const topUpAction = renderTopUpButton(topUpUrl, t, canEmbedTopUp, handleTopUpClick)
 
       if (data === null) {
         return h(React.Fragment, null, h('style', null, CSS),
-          renderErrorCard(t, refreshing, onRefresh, t('refreshing'), t('refresh')))
+          renderErrorCard(t, refreshing, onRefresh, t('refreshing'), t('refresh'), topUpAction), topUpOverlay)
       }
 
       const bonusValue = shownBonus
@@ -446,21 +688,23 @@ window.__ModuleLoader__.load({
       const progressAria = usageReady
         ? spendValue <= 0 ? t('progressAriaZero') : t('progressAria', { used: spendText, percent: percentText })
         : t('usageUnavailable')
-      const header = h('div', { className: 'dsh-bw-header' },
-        h('span', { className: 'dsh-bw-heading' },
-          h('span', { className: 'dsh-bw-mark', 'aria-hidden': 'true' }, h(WalletGlyph, { size: 13 })),
-          h('span', { className: 'dsh-bw-label' }, t('balanceLabel'))),
-        h('button', {
-          type: 'button',
-          className: 'dsh-bw-refresh',
-          'data-tone': error ? 'warn' : undefined,
-          'aria-disabled': refreshing ? 'true' : undefined,
-          'aria-busy': refreshing ? 'true' : undefined,
-          'aria-label': refreshLabel,
-          title: error && !refreshing ? t('refreshFailed') : refreshLabel,
-          onClick: onRefresh,
-        }, h(RefreshIcon, { spinning: refreshing })))
+      const heading = h('div', { className: 'dsh-bw-heading' },
+        h('span', { className: 'dsh-bw-mark', 'aria-hidden': 'true' }, h(WalletGlyph, { size: 13 })),
+        h('span', { className: 'dsh-bw-label' }, t('balanceLabel')))
+      const refreshButton = h('button', {
+        type: 'button',
+        className: 'dsh-bw-refresh',
+        'data-tone': error ? 'warn' : undefined,
+        'aria-disabled': refreshing ? 'true' : undefined,
+        'aria-busy': refreshing ? 'true' : undefined,
+        'aria-label': refreshLabel,
+        title: error && !refreshing ? t('refreshFailed') : refreshLabel,
+        onClick: onRefresh,
+      }, h(RefreshIcon, { spinning: refreshing }))
       const amount = h('div', { className: 'dsh-bw-amount', title: balanceBreakdown }, balanceText)
+      const topBlock = h('div', { className: 'dsh-bw-top' },
+        h('div', { className: 'dsh-bw-main' }, heading, amount),
+        h('div', { className: 'dsh-bw-actions' }, refreshButton, topUpAction))
       const staleNotice = error
         ? h('div', { className: 'dsh-bw-stale', role: 'status', title: t('refreshFailed') },
           h(WarningIcon, { size: 12 }),
@@ -510,7 +754,8 @@ window.__ModuleLoader__.load({
             'aria-label': `${t('balanceLabel')} ${balanceText}`,
             'data-tone': tone,
             'data-stale': error ? 'true' : undefined,
-          }, refreshedStatus, header, amount, staleNotice, usage)))
+          }, refreshedStatus, topBlock, staleNotice, usage)),
+        topUpOverlay)
     }
 
     function apply(ctx) {

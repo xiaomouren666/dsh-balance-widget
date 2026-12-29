@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Sidebar balance",
-    "description": "Shows your DeepSeek account balance above the sidebar account row, with today's spend and a progress bar for the share of today's starting balance used. Today's spend is read from DeepSeek Platform's account usage endpoint for the signed-in Harness account (a platform interface that may change) and covers every API key on that account. Refresh manually or every 60 seconds. If the usage read fails, the balance stays visible and the usage row says it is unavailable; if a refresh fails, the card states when the displayed data was last updated."
+    "description": "Shows your DeepSeek account balance above the sidebar account row, with today's spend and a progress bar for the share of today's starting balance used. A top-up button below the refresh button opens DeepSeek Platform's top-up page; returning from it refreshes the balance. Today's spend is read from DeepSeek Platform's account usage endpoint for the signed-in Harness account (a platform interface that may change) and covers every API key on that account. Refresh manually or every 60 seconds. If the usage read fails, the balance stays visible and the usage row says it is unavailable; if a refresh fails, the card states when the displayed data was last updated."
   }
 }

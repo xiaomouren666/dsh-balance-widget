@@ -16,6 +16,7 @@
 - **今日已用**：当前登录的 DeepSeek 账号今天的消费，按浏览器本地时区划分自然日，包含该账号下所有 API Key 的用量。
 - **进度条**：今日已用 ÷（当前余额 + 今日已用）。卡片同时显示「占今日期初余额 xx%」和「期初 ¥xx.xx」，悬停进度条可查看完整计算说明。
 - **刷新**：每 60 秒自动刷新；点击刷新按钮、切回窗口或登录状态变化时也会刷新。
+- **充值入口**：卡片右上角刷新按钮下方有「充值」按钮。DSH Desktop 会在原生内嵌页面中打开 DeepSeek 平台充值页，返回卡片后自动刷新余额；Web 端或按住 Ctrl / Cmd 点击时在新标签页打开官方充值页。
 - **异常状态**：刷新失败时保留上次结果并显示「更新失败 · 数据截至 HH:mm」；用量读取失败时保留余额并提示「今日用量暂不可用」，不会用 0 代替。
 - **侧边栏适配**：未登录时自动隐藏。非 Windows / 网页窄轨下折叠为 36px 的圆形余额环；Windows 桌面收起侧边栏时 DSH 会隐藏整个底部栏，展开后卡片自动恢复。
 
@@ -40,7 +41,7 @@ git clone https://github.com/xiaomouren666/dsh-balance-widget.git
 
 ### 兼容性
 
-- 当前版本 `1.1.0` 要求 DSH `^0.4.0-rc.1`，已在 **DeepSeek Harness Desktop 0.4.0-rc.1** 上验证。
+- 当前版本 `1.2.0` 要求 DSH `^0.4.0-rc.1`，已在 **DeepSeek Harness Desktop 0.4.0-rc.1** 上验证。
 - 仍在使用 DSH `0.3.0-rc.4` 的用户请下载 [v1.0.0](https://github.com/xiaomouren666/dsh-balance-widget/releases/tag/v1.0.0)。
 - 需要登录 DeepSeek 账号；API Key 模式下没有可读取的账户余额。
 
@@ -70,7 +71,7 @@ ds-balance-widget/
 
 A DeepSeek Harness plugin that shows your account balance, today's spend, and a usage progress bar directly above the sidebar account row. It uses the signed-in DeepSeek account and covers every API key on that account. The UI supports dark/light themes and both Chinese and English.
 
-Download the latest `dsh-balance-widget-<version>.zip` from [Releases](https://github.com/xiaomouren666/dsh-balance-widget/releases/latest), extract it, then in DSH Desktop open **Plugins → Add plugin** and select the extracted `dsh-balance-widget` folder. Version 1.1.0 requires DSH `^0.4.0-rc.1` and was verified on 0.4.0-rc.1 Desktop; users on DSH 0.3.0-rc.4 should download [v1.0.0](https://github.com/xiaomouren666/dsh-balance-widget/releases/tag/v1.0.0).
+Download the latest `dsh-balance-widget-<version>.zip` from [Releases](https://github.com/xiaomouren666/dsh-balance-widget/releases/latest), extract it, then in DSH Desktop open **Plugins → Add plugin** and select the extracted `dsh-balance-widget` folder. Version 1.2.0 requires DSH `^0.4.0-rc.1` and was verified on 0.4.0-rc.1 Desktop; users on DSH 0.3.0-rc.4 should download [v1.0.0](https://github.com/xiaomouren666/dsh-balance-widget/releases/tag/v1.0.0).
 
 The host reads wallet and daily usage data through the existing signed-in DSH account session; credentials never reach the browser. Daily spend comes from DeepSeek Platform's account usage endpoint, which is an internal interface and may change.
 

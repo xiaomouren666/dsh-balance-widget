@@ -230,6 +230,7 @@ async function handleOverview(ctx, req, res) {
     sendJson(res, { ok: true, signedIn: false })
     return
   }
+  const topUpUrl = new URL('/top_up', session.origin).href
 
   const [balanceResult, usageOutcome] = await Promise.all([
     Promise.resolve(ctx.deepseekAccount.getBalance(client)).catch((error) => {
@@ -250,7 +251,7 @@ async function handleOverview(ctx, req, res) {
     return
   }
   if (balanceResult === undefined || balanceResult.status !== 'ready') {
-    sendJson(res, { ok: false, signedIn: true, error: 'balance-unavailable' })
+    sendJson(res, { ok: false, signedIn: true, error: 'balance-unavailable', topUpUrl })
     return
   }
 
@@ -281,6 +282,7 @@ async function handleOverview(ctx, req, res) {
     openingBalance: usageReady ? roundAmount(openingBalance) : null,
     usedRatio: usageReady ? roundRatio(usedRatio) : null,
     updatedAt: now.getTime(),
+    topUpUrl,
   }
   if (!usageReady) payload.usageError = usageOutcome.error
   sendJson(res, payload)
