@@ -40,7 +40,8 @@ git clone https://github.com/xiaomouren666/dsh-balance-widget.git
 
 ### 兼容性
 
-- 要求 DSH `^0.3.0-rc.4`，已在 **DeepSeek Harness Desktop 0.3.0-rc.4** 上验证。
+- 当前版本 `1.1.0` 要求 DSH `^0.4.0-rc.1`，已在 **DeepSeek Harness Desktop 0.4.0-rc.1** 上验证。
+- 仍在使用 DSH `0.3.0-rc.4` 的用户请下载 [v1.0.0](https://github.com/xiaomouren666/dsh-balance-widget/releases/tag/v1.0.0)。
 - 需要登录 DeepSeek 账号；API Key 模式下没有可读取的账户余额。
 
 ## 数据与权限
@@ -57,6 +58,7 @@ ds-balance-widget/
 ├── client.js            # 浏览器端：向 sidebar.footer.action 注册卡片
 ├── cordis.patch.yml     # DSH Bundle 的 Loader 插入项
 ├── package.json
+├── CHANGELOG.md
 ├── icon.svg
 ├── locale/
 │   ├── en.json
@@ -68,9 +70,11 @@ ds-balance-widget/
 
 A DeepSeek Harness plugin that shows your account balance, today's spend, and a usage progress bar directly above the sidebar account row. It uses the signed-in DeepSeek account and covers every API key on that account. The UI supports dark/light themes and both Chinese and English.
 
-Download the latest `dsh-balance-widget-<version>.zip` from [Releases](https://github.com/xiaomouren666/dsh-balance-widget/releases/latest), extract it, then in DSH Desktop open **Plugins → Add plugin** and select the extracted `dsh-balance-widget` folder. Requires DSH `^0.3.0-rc.4`; verified on 0.3.0-rc.4 Desktop.
+Download the latest `dsh-balance-widget-<version>.zip` from [Releases](https://github.com/xiaomouren666/dsh-balance-widget/releases/latest), extract it, then in DSH Desktop open **Plugins → Add plugin** and select the extracted `dsh-balance-widget` folder. Version 1.1.0 requires DSH `^0.4.0-rc.1` and was verified on 0.4.0-rc.1 Desktop; users on DSH 0.3.0-rc.4 should download [v1.0.0](https://github.com/xiaomouren666/dsh-balance-widget/releases/tag/v1.0.0).
 
 The host reads wallet and daily usage data through the existing signed-in DSH account session; credentials never reach the browser. Daily spend comes from DeepSeek Platform's account usage endpoint, which is an internal interface and may change.
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## License
 

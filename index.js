@@ -7,7 +7,7 @@
  */
 
 const ROUTE_PATH = '/api/dsh-balance-widget/overview'
-const DEFAULT_VERSION = '0.3.0-rc.4'
+const DEFAULT_VERSION = '0.4.0-rc.1'
 const MAX_TIMEZONE_OFFSET_SECONDS = 14 * 60 * 60
 const DAY_SECONDS = 24 * 60 * 60
 const DAY_MILLISECONDS = DAY_SECONDS * 1000

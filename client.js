@@ -537,7 +537,7 @@ window.__ModuleLoader__.load({
             metadata = null
           }
         }
-        const version = metadata && typeof metadata.version === 'string' && metadata.version ? metadata.version : '0.3.0-rc.4'
+        const version = metadata && typeof metadata.version === 'string' && metadata.version ? metadata.version : '0.4.0-rc.1'
         const clientLocale = metadata && typeof metadata.locale === 'string' && metadata.locale ? metadata.locale : locale
         const rawOffset = metadata && Number.isFinite(metadata.timezoneOffsetSeconds)
           ? metadata.timezoneOffsetSeconds
